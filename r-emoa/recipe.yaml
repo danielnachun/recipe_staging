@@ -49,6 +49,4 @@ about:
     Collection of building blocks for the design and analysis
     of evolutionary multiobjective optimization algorithms.
   license: GPL-2.0-only
-  license_file:
-    - ${{ PREFIX }}/lib/R/share/licenses/GPL-2
   repository: https://github.com/olafmersmann/emoa
