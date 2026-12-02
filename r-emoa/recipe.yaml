@@ -1,0 +1,52 @@
+schema_version: 1
+
+context:
+  version: "0.5-3"
+
+package:
+  name: r-emoa
+  version: ${{ version | replace("-", "_") }}
+
+source:
+  url: https://cloud.r-project.org/src/contrib/emoa_${{ version }}.tar.gz
+  sha256: 4dbc707a1f3cd2f82318965dcb9a9fc1cd0ff7f2e0f723b067f841f9ca3c48f0
+
+build:
+  number: 0
+  script: R CMD INSTALL --build . %R_ARGS%
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
+
+requirements:
+  build:
+    - ${{ stdlib("c") }}
+    - ${{ compiler("c") }}
+    - make
+  host:
+    - r-base
+  run:
+    - r-base
+
+tests:
+  - r:
+      libraries:
+        - emoa
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - r-testthat
+    script:
+      - Rscript -e "testthat::test_file('tests/testthat.R', stop_on_failure=TRUE)"
+
+about:
+  homepage: https://github.com/olafmersmann/emoa/
+  summary: Evolutionary Multiobjective Optimization Algorithms
+  description: |-
+    Collection of building blocks for the design and analysis
+    of evolutionary multiobjective optimization algorithms.
+  license: GPL-2.0-only
+  repository: https://github.com/olafmersmann/emoa
