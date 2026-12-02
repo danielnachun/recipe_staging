@@ -1,0 +1,63 @@
+schema_version: 1
+
+context:
+  version: "1.4.3"
+
+package:
+  name: r-kriginv
+  version: ${{ version }}
+
+source:
+  url: https://cloud.r-project.org/src/contrib/KrigInv_${{ version }}.tar.gz
+  sha256: 58eae4c4feec53c77e636cd8c7af8bade8bc4b9921ffa3f33148d6ccf30245a4
+
+build:
+  number: 0
+  noarch: generic
+  script: R CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+    - r-dicekriging
+    - r-randtoolbox
+    - r-rgenoud
+    - r-pbivnorm
+    - r-anmc
+    - r-mvtnorm
+  run:
+    - r-base
+    - r-dicekriging
+    - r-randtoolbox
+    - r-rgenoud
+    - r-pbivnorm
+    - r-anmc
+    - r-mvtnorm
+
+tests:
+  - r:
+      libraries:
+        - KrigInv
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - r-testthat
+    script:
+      - Rscript -e "testthat::test_file('tests/testthat.R', stop_on_failure=TRUE)"
+
+about:
+  homepage: https://github.com/KrigInvTeam/KrigInv
+  summary: |-
+    Kriging-Based Inversion for Deterministic and Noisy Computer
+    Experiments
+  description: |-
+    Criteria and algorithms for sequentially estimating level
+    sets of a multivariate numerical function, possibly observed
+    with noise. The methods are described in Chevalier, Picheny and
+    Ginsbourger (2014) <doi:10.1016/j.csda.2013.03.008> and
+    Azzimonti, Ginsbourger, Chevalier, Bect and Richet (2021)
+    <doi:10.1080/00401706.2019.1693427>.
+  license: GPL-3.0-only
+  repository: https://github.com/kriginvteam/kriginv
