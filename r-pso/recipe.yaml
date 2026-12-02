@@ -1,0 +1,39 @@
+schema_version: 1
+
+context:
+  version: "1.0.4"
+
+package:
+  name: r-pso
+  version: ${{ version }}
+
+source:
+  url: https://cloud.r-project.org/src/contrib/pso_${{ version }}.tar.gz
+  sha256: b14eea9e00b622e82d3035c69012e139e3ae5df779398edabe9d4783f6150037
+
+build:
+  number: 0
+  noarch: generic
+  script: ${{ R }} CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+  run:
+    - r-base
+
+tests:
+  - r:
+      libraries:
+        - pso
+
+about:
+  homepage: https://CRAN.R-project.org/package=pso
+  summary: Particle Swarm Optimization
+  description: |-
+    Provides an implementation of particle swarm optimisation
+    consistent with the standard PSO 2007/2011 by Maurice Clerc.
+    Additionally a number of ancillary routines are provided for
+    easy testing and graphics.
+  license: LGPL-3.0-only
+  repository: https://github.com/cran/pso
