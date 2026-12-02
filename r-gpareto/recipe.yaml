@@ -1,0 +1,75 @@
+schema_version: 1
+
+context:
+  version: "1.1.9"
+
+package:
+  name: r-gpareto
+  version: ${{ version }}
+
+source:
+  url: https://cloud.r-project.org/src/contrib/GPareto_${{ version }}.tar.gz
+  sha256: 9e5ed6c34873f0ba702aadbdf51fa213e252d0f4a765ad1c31e752526c57f5de
+
+build:
+  number: 0
+  script: R CMD INSTALL --build . ${R_ARGS}
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ compiler("cxx") }}
+    - make
+  host:
+    - r-base
+    - r-dicekriging
+    - r-emoa
+    - r-rcpp
+    - r-rcpp >=0.12.15
+    - r-rgenoud
+    - r-pbivnorm
+    - r-pso
+    - r-randtoolbox
+    - r-kriginv
+    - r-mass
+    - r-dicedesign
+    - r-ks
+    - r-rgl
+  run:
+    - r-base
+    - r-dicekriging
+    - r-emoa
+    - r-rcpp >=0.12.15
+    - r-rgenoud
+    - r-pbivnorm
+    - r-pso
+    - r-randtoolbox
+    - r-kriginv
+    - r-mass
+    - r-dicedesign
+    - r-ks
+    - r-rgl
+
+tests:
+  - r:
+      libraries:
+        - GPareto
+
+about:
+  homepage: https://github.com/mbinois/GPareto
+  summary: Gaussian Processes for Pareto Front Estimation and Optimization
+  description: |-
+    Gaussian process regression models, a.k.a. Kriging models,
+    are applied to global multi-objective optimization of black-box
+    functions. Multi-objective Expected Improvement and Step-wise
+    Uncertainty Reduction sequential infill criteria are available.
+    A quantification of uncertainty on Pareto fronts is provided
+    using conditional simulations.
+  license: GPL-3.0-only
+  license_file:
+    - ${{ PREFIX }}/lib/R/share/licenses/GPL-3
+  repository: https://github.com/mbinois/gpareto
