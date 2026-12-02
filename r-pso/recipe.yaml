@@ -36,6 +36,4 @@ about:
     Additionally a number of ancillary routines are provided for
     easy testing and graphics.
   license: LGPL-3.0-only
-  license_file:
-    - ${{ PREFIX }}/lib/R/share/licenses/LGPL-3
   repository: https://github.com/cran/pso
