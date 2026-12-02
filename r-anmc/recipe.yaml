@@ -1,0 +1,54 @@
+schema_version: 1
+
+context:
+  version: "0.2.6"
+
+package:
+  name: r-anmc
+  version: ${{ version }}
+
+source:
+  url: https://cloud.r-project.org/src/contrib/anMC_${{ version }}.tar.gz
+  sha256: 7b79c265071d31ae8a58816bfb6bb74a115f567df1fb49c73dea25f8b0e63a85
+
+build:
+  number: 0
+  script: R CMD INSTALL --build . ${R_ARGS}
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
+
+requirements:
+  build:
+    - ${{ stdlib("c") }}
+    - ${{ compiler("c") }}
+    - ${{ compiler("cxx") }}
+    - make
+  host:
+    - r-base
+    - r-mvtnorm
+    - r-rcpparmadillo
+    - r-rcpp >=0.11.1
+    - libblas
+    - liblapack
+  run:
+    - r-base
+    - r-mvtnorm
+    - r-rcpp >=0.11.1
+
+tests:
+  - r:
+      libraries:
+        - anMC
+
+about:
+  homepage: https://doi.org/10.1080/10618600.2017.1360781
+  summary: Compute High Dimensional Orthant Probabilities
+  description: |-
+    Computationally efficient method to estimate orthant
+    probabilities of high-dimensional Gaussian vectors. Further
+    implements a function to compute conservative estimates of
+    excursion sets under Gaussian random field priors.
+  license: GPL-3.0-only
+  repository: https://github.com/cran/anMC
