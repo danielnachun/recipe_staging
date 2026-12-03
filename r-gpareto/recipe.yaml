@@ -29,7 +29,6 @@ requirements:
     - r-base
     - r-dicekriging
     - r-emoa
-    - r-rcpp
     - r-rcpp >=0.12.15
     - r-rgenoud
     - r-pbivnorm
@@ -71,6 +70,4 @@ about:
     A quantification of uncertainty on Pareto fronts is provided
     using conditional simulations.
   license: GPL-3.0-only
-  license_file:
-    - ${{ PREFIX }}/lib/R/share/licenses/GPL-3
   repository: https://github.com/mbinois/gpareto
