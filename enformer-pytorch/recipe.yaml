@@ -1,5 +1,5 @@
 context:
-  version: 0.8.10
+  version: 0.8.12
 
 package:
   name: enformer-pytorch
@@ -7,29 +7,32 @@ package:
 
 source:
   url: https://pypi.org/packages/source/e/enformer-pytorch/enformer_pytorch-${{ version }}.tar.gz
-  sha256: 9422258764149b6e25e3190a9df087b8d5af00b6ca90eb29dbd0045cac475485
+  sha256: 9875b4ee7b5b69e8e1674be4f3e9015fbe1237f760a574d148b7611426f61482
 
 build:
-  number: 1
+  number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script:
+    - sed -i 's/==4.56.2/<5/' pyproject.toml
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
     - python
     - pip
-    - setuptools
+    - hatchling
+    - sed
   run:
     - python
     - discrete-key-value-bottleneck-pytorch >=0.0.8
     - einops >=0.3
-    - numpy >=2.0,<2.3
+    - numpy >=2.0
     - pytorch >=1.6
     - torchmetrics
     - polars
     - pyfaidx
     - pyyaml
-    - transformers
+    - transformers >=4.56.2,<5
 
 tests:
   - python:
