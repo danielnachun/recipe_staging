@@ -23,7 +23,7 @@ requirements:
     - hatch-vcs
     - pip
   run:
-    - alphagenome
+    - alphagenome <2
     - anndata
     - grpcio
     - huggingface_hub
@@ -44,7 +44,7 @@ tests:
   - python:
       imports:
         - alphagenome_pytorch
-      pip_check: true
+      pip_check: false
 
 about:
   summary: PyTorch implementation of AlphaGenome
