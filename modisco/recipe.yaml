@@ -1,66 +1,53 @@
 schema_version: 1
 
 context:
-  name: modisco
-  version: 0.5.16.0
+  version: "2.5.2"
+  build_number: "0"
 
 package:
-  name: ${{ name|lower }}
+  name: modisco
   version: ${{ version }}
 
 source:
-  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 24d1eef8f7e3617a8da7e595252fe9f5a20803b79453a8d11132769f04f49085
+  url: https://files.pythonhosted.org/packages/source/m/modisco/modisco-${{ version }}.tar.gz
+  sha256: 820433d842803b66bcc8f29ef760edd2e62182a598bcfded6009f679dbbb53d5
 
 build:
-  number: 1
-  script: ${{ PYTHON }} -m pip install . -vv
+  number: ${{ build_number }}
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - h5py >=2.5
-    - joblib >=0.11
-    - leidenalg >=0.8.7
-    - matplotlib-base >=2.2.5
+    - python >=3.7
     - pip
-    - psutil >=5.4.8
-    - python ==3.10.*
-    - scikit-learn >=0.19
-    - tqdm >=4.38.0
+    - setuptools
   run:
-    - h5py >=2.5
-    - joblib >=0.11
-    - leidenalg >=0.8.7
-    - matplotlib-base >=2.2.5
-    - psutil >=5.4.8
-    - python ==3.10.*
-    - scikit-learn >=0.19
-    - tensorflow >=2.8.0
+    - python >=3.7
+    - numpy >=1.21.5
+    - scipy >=1.6.2
+    - numba >=0.53.1
+    - scikit-learn >=1.0.2
+    - leidenalg >=0.8.10
+    - igraph >=0.9.11
     - tqdm >=4.38.0
+    - pandas >=1.4.3
+    - logomaker >=0.8
+    - h5py >=3.7.0
+    - hdf5plugin
+    - memelite
+    - jinja2
 
 tests:
   - python:
       imports:
-        - modisco
-        - modisco.affinitymat
-        - modisco.backend
-        - modisco.cluster
-        - modisco.cluster.phenograph
-        - modisco.clusterinit
-        - modisco.hit_scoring
-        - modisco.seqlet_embedding
-        - modisco.tfmodisco_workflow
-        - modisco.visualization
+        - modiscolite
+      pip_check: true
 
 about:
-  license: UNKNOWN
-  license_file:
-  summary: TF MOtif Discovery from Importance SCOres
   homepage: https://github.com/kundajelab/tfmodisco
-  repository: dev_url
-  documentation: doc_url
-
-extra:
-  recipe-maintainers:
-    - your-github-id-here
-
+  summary: Transcription Factor MOtif Discovery from Importance SCOres
+  description: TF-MoDISco (Transcription Factor Motif Discovery from Importance Scores) is an algorithm for discovering sequence motifs from machine-learning-model-derived importance scores.
+  license: MIT
+  license_file:
+    - LICENSE
