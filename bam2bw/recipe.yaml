@@ -1,0 +1,44 @@
+schema_version: 1
+
+context:
+  version: "0.5.1"
+  build_number: "0"
+
+package:
+  name: bam2bw
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/b/bam2bw/bam2bw-${{ version }}.tar.gz
+  sha256: fc0e4ecf085dd740865d85a3a5593e346d51b85e74b7746bfab7087449cdf021
+
+build:
+  number: ${{ build_number }}
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.10
+    - setuptools >=77
+    - pip
+  run:
+    - python >=3.10
+    - biopython
+    - joblib
+    - numpy
+    - pysam
+    - pyfaidx
+    - pybigwig
+    - tqdm
+
+tests:
+  - script:
+      - bam2bw --help
+
+about:
+  summary: A command-line tool for converting SAM/BAM/fragment.tsv files into un/stranded bp resolution BigWig files.
+  description: A command-line tool for converting SAM/BAM files of reads, or .tsv/tsv.gz files of fragments, into either stranded or unstraded basepair resolution bigWig files.
+  license: MIT
+  license_file:
+    - LICENSE
