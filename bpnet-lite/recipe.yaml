@@ -38,7 +38,7 @@ requirements:
 tests:
   - python:
       imports:
-        - bpnet_lite
+        - bpnetlite
       pip_check: true
 
 about:
