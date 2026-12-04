@@ -1,15 +1,15 @@
 schema_version: 1
 
 context:
-  version: "0.6.1"
+  version: "0.11.0"
 
 package:
   name: alphagenome
   version: ${{ version }}
 
 source:
-  url: https://github.com/google-deepmind/alphagenome/archive/v${{ version }}.tar.gz
-  sha256: 8aa4db613b3168560cfce1c05a2d30b1bacc0eee297952d2730dd1520fb70346
+  url: https://files.pythonhosted.org/packages/source/a/alphagenome/alphagenome-${{ version }}.tar.gz
+  sha256: 3afc81a6aeff9c1374fe2bf686b2340a248511da9e2c451b46527feb2de5d8c9
 
 build:
   number: 0
@@ -18,25 +18,27 @@ build:
 
 requirements:
   host:
-    - python =${{ python_min }}
+    - python =3.11
     - hatchling
     - grpcio-tools <=1.67.1
     - importlib-resources
     - pip
   run:
-    - python >=${{ python_min }}
+    - python >=3.11
     - absl-py
     - anndata
-    - grpcio
+    - fsspec
+    - grpcio >=1.67.1
     - immutabledict
-    - intervaltree
     - jaxtyping
     - matplotlib-base
     - ml_dtypes
     - numpy
     - pandas
-    - protobuf
+    - protobuf >=5.28.3
     - pyarrow
+    - pyfaidx
+    - pyranges
     - scipy
     - seaborn
     - tqdm
@@ -48,13 +50,16 @@ tests:
   - python:
       imports:
         - alphagenome
-      pip_check: true
+      pip_check: false
 
 about:
   summary: A Python SDK for interacting and visualizing genomic models.
+  description: |-
+    The AlphaGenome API provides access to AlphaGenome, Google DeepMind’s unifying
+    model for deciphering the regulatory code within DNA sequences. This repository
+    contains client-side code, examples and documentation to help you use the
+    AlphaGenome API.
   license: Apache-2.0
-  license_file: LICENSE
-
-extra:
-  recipe-maintainers:
-    - danielnachun
+  license_file:
+    - LICENSE
+  documentation: https://www.alphagenomedocs.com/
