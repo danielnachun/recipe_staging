@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  version: "0.3.1"
+
+package:
+  name: alphagenome-pytorch
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/alphagenome-pytorch/alphagenome_pytorch-${{ version }}.tar.gz
+  sha256: 5a22de9b4aaad6c3798d8e752d10580e4cb0d6ce4b53e3d822c35a8bb00b04a3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python =3.12
+    - hatchling
+    - hatch-vcs
+    - pip
+  run:
+    - alphagenome <2
+    - anndata
+    - grpcio
+    - huggingface_hub
+    - numpy
+    - pandas
+    - pyarrow
+    - pybigwig
+    - pyfaidx
+    - pyranges
+    - python >=3.12
+    - pytorch >=2.0.0
+    - pyyaml
+    - safetensors
+    - tangermeme
+    - tqdm
+
+tests:
+  - python:
+      imports:
+        - alphagenome_pytorch
+      pip_check: false
+
+about:
+  summary: PyTorch implementation of AlphaGenome
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://pypi.org/project/alphagenome-pytorch/
+
+extra:
+  recipe-maintainers:
+    - danielnachun
