@@ -1,0 +1,41 @@
+schema_version: 1
+
+context:
+  version: 1.1.6
+
+package:
+  name: r-epicatac
+  version: ${{ version }}
+
+source:
+  url: https://github.com/GfellerLab/EPIC-ATAC/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 9e72fa101c413c83fc7857806e6ce960def7fe0371089630675bf4c00afa3890
+
+build:
+  number: 0
+  noarch: generic
+  script: R CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+    - bioconductor-genomeinfodb
+    - bioconductor-genomicranges
+    - bioconductor-rtracklayer
+    - bioconductor-s4vectors
+    - r-tidyr
+  run:
+    - r-base
+    - bioconductor-genomeinfodb
+    - bioconductor-genomicranges
+    - bioconductor-rtracklayer
+    - bioconductor-s4vectors
+    - r-tidyr
+
+tests:
+  - script: R -e "library('EPIC')"
+
+about:
+  summary: Package implementing the EPIC method to estimate the proportion of immune, stromal, endothelial, and cancer (or other cells) from bulk chromatin accessibility data (ATAC-Seq).
+  license: LicenseRef-Other
+  homepage: https://github.com/GfellerLab/EPIC-ATAC/
