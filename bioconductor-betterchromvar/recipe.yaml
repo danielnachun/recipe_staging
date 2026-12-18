@@ -1,0 +1,60 @@
+schema_version: 1
+
+context:
+  version: 1.0.3
+  bioc_version: 3.23
+
+package:
+  name: biconductor-betterchromvar
+  version: ${{ version }}
+
+source:
+  url: https://bioconductor.org/packages/${{ bioc_version }}/bioc/src/contrib/betterChromVAR_${{ version }}.tar.gz
+  sha256: 59bbab9ba9ab8fc80a3237b2a43e43af5a6475e81bd0ed58d3e8335db77ba13c
+
+build:
+  number: 0
+  noarch: generic
+  script: R CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base >=4.5
+    - bioconductor-biocneighbors
+    - bioconductor-biocparallel
+    - bioconductor-biostrings
+    - bioconductor-delayedmatrixstats
+    - bioconductor-genomicranges
+    - bioconductor-iranges
+    - bioconductor-limma
+    - bioconductor-matrixgenerics
+    - bioconductor-s4vectors
+    - bioconductor-sparsematrixstats
+    - bioconductor-summarizedexperiment
+    - r-matrix
+    - r-matrixstats
+    - r-rlang
+  run:
+    - r-base >=4.5
+    - bioconductor-biocneighbors
+    - bioconductor-biocparallel
+    - bioconductor-biostrings
+    - bioconductor-delayedmatrixstats
+    - bioconductor-genomicranges
+    - bioconductor-iranges
+    - bioconductor-limma
+    - bioconductor-matrixgenerics
+    - bioconductor-s4vectors
+    - bioconductor-sparsematrixstats
+    - bioconductor-summarizedexperiment
+    - r-matrix
+    - r-matrixstats
+    - r-rlang
+
+tests:
+  - script: R -e "library('betterChromVAR')"
+
+about:
+  summary: A much faster analytical implementation of chromVAR, with additional features, used to infer TF activity from (bulk or single-cell) ATAC-seq data and motif annotations (or binding probabilities). The package also includes the CVnorm normalization method based on the chromVAR logic.
+  license: GPL-3.0-or-later
+  homepage: https://bioconductor.org/packages/${{ bioc_version }}/bioc/html/betterChromVAR.html
