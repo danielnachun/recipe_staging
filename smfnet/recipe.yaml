@@ -1,0 +1,56 @@
+context:
+  version: 0.1.0
+
+package:
+  name: smfnet
+  version: ${{ version }}
+
+source:
+  url: https://github.com//kundajelab/SMFNet/archive/c53dcf2ddd42cc224476fe781f8d957d0a24ffc1.tar.gz
+  sha256: e40601b65564b0db23b98c02f48888580d7ea51de620502ce31656d19c86918a
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - sed -i '/requires-python/d' pyproject.toml
+    - sed -i 's/==/>=/g' pyproject.toml
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python =3.11
+    - setuptools >=42
+    - wheel
+    - sed
+    - pip
+  run:
+    - numpy
+    - pandas
+    - scipy
+    - h5py
+    - pyfaidx
+    - hydra-zen
+    - tqdm
+    - pytorch
+    - pytorch-lightning
+    - huggingface_hub
+    - safetensors
+    - matplotlib-base
+    - tangermeme
+    - wandb
+    - numba
+    - pybigtools
+    - scikit-learn
+    - python >=3.11
+
+tests:
+  - python:
+      imports:
+        - smf_net
+      pip_check: true
+
+about:
+  summary: "PyTorch BPNet-family models (CLIPNET, ProCapNet, PauseNet) for base-resolution genomic signal prediction, extending bpnetlite."
+  license: MIT
+  license_file: LICENSE
